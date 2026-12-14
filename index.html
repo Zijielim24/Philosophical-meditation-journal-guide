@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Philosophical meditation journal</title>
+<meta name="claude:search" content="A step-by-step journalling page based on The School of Life's philosophical meditation. Each screen shows one prompt with its description and a writing box, moving from anxieties to upsets to excitements. Entries can be saved as a PDF or text file.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* A book spread: artwork on the left page, text on the right; portrait stacks art first. One look on purpose: paper. */
+:root{--paper:#fbf5e3;--tint:#f2e9cf;--tint2:#e4d7b2;--ink:#221b14;--soft:#6f665a;--rule:#d9cdae;
+--serif:Newsreader,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{height:100%;display:flex;flex-direction:column}
+#page{flex:1;min-height:0;overflow-y:auto}
+#art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;min-height:0;padding:18px 0}
+#art img{max-width:100%;max-height:32vh;object-fit:contain;min-height:0}
+#art.two img{max-height:19vh}
+#sheet{max-width:34em;margin:0 auto;padding:6px 4px 28px;min-width:0}
+.head,.folio{text-align:center;color:var(--soft);font-size:14px;margin:0}
+h1{font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.12;text-align:center;margin:22px 0 28px;text-wrap:balance}
+h1:focus{outline:none}
+.text p{margin:0}
+.text p+p{text-indent:1.6em}
+h2{font-weight:400;font-style:italic;font-size:21px;line-height:1.4;margin:30px 0 6px}
+textarea{display:block;width:100%;resize:none;overflow:hidden;min-height:96px;border:0;border-radius:0;padding:0;background:transparent repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);color:var(--ink);font:18px/32px var(--serif)}
+textarea::placeholder{color:var(--soft);font-style:italic}
+textarea:focus{outline:none;background-image:repeating-linear-gradient(transparent 0 31px,var(--soft) 31px 32px)}
+.row{display:flex;gap:6px 26px;flex-wrap:wrap;margin:30px 0 22px;align-items:center}
+.row .end{margin-left:auto}
+.b{background:none;border:0;padding:8px 0;font:500 19px var(--serif);color:var(--ink);cursor:pointer}
+.b.alt{font-weight:400;font-style:italic;color:var(--soft)}
+.review{list-style:none;padding:0;margin:8px 0}
+.review li{margin:22px 0}
+.review .b{text-align:left;padding:0}
+.review p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review em{display:block;color:var(--soft);font-size:16px}
+.note{color:var(--soft);font-size:15px;text-align:center;margin:12px 0}
+#dock{display:flex;justify-content:center;align-items:center;gap:8px;padding:6px 0 10px}
+#strip{display:flex;gap:6px;overflow-x:auto;min-width:0;scrollbar-width:none;padding:2px}
+.thumb{flex:0 0 46px;height:56px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:var(--tint);border:0;border-radius:4px;cursor:pointer;color:var(--soft);font:13px/1 var(--serif)}
+.thumb img{width:38px;height:34px;object-fit:contain}
+.thumb.done{color:var(--ink);font-weight:500}
+.thumb.done span::after{content:" ✓"}
+.thumb[aria-current]{background:var(--tint2);color:var(--ink);transform:translateY(-2px)}
+.arrow{flex:0 0 40px;height:40px;border-radius:50%;border:0;background:var(--tint);color:var(--ink);font:20px var(--serif);cursor:pointer}
+.arrow:disabled{opacity:.35;cursor:default}
+#dots{display:none;margin:0 auto;gap:7px;padding:12px 14px;border:0;background:none;cursor:pointer}
+#dots i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+#dots i.done{background:var(--soft)}
+#dots i.cur{background:var(--ink);transform:scale(1.35)}
+.full #dock{display:none}
+.full #dots{display:flex}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (orientation:landscape) and (min-width:640px){
+ #page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:4%;overflow:hidden}
+ #art img{max-height:74%}
+ #art.two img{max-height:46%}
+ #sheet{width:100%;max-width:34em;overflow-y:auto;padding:20px 4px;scrollbar-width:thin}
+ #dock,#dots{width:48%;margin-left:auto}
+ #dots{justify-content:center}
+}
+</style>
+<main>
+<div id="page"><div id="art"></div><section id="sheet"></section></div>
+<nav id="dock" aria-label="Pages"><button type="button" class="arrow" id="prev" aria-label="Previous page">‹</button><div id="strip"></div><button type="button" class="arrow" id="next" aria-label="Next page">›</button></nav>
+<button type="button" id="dots" aria-label="Show page thumbnails"></button>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const S=[
+["Set aside time","Before you start",["The first priority is to set aside a bit of time. Ideally some twenty minutes at least once every few days.","You should sit, probably in bed, early in the morning or late in the evening, with a pad of paper, and anchor your investigation of yourself around 3 large questions.","*What am I currently anxious about? What am I upset about, and with whom? What am I currently excited and ambitious about?","At first, the mind tends to be inarticulate and a bit scared. Something comes to mind, but often you can’t quite tell what it is yet: a word, a mental image, a place, a person’s name. This doesn’t matter. Grab the ideas when they’re there without thinking too much, write everything down, however minor, and don’t worry too much about its ultimate sense."],"When are you sitting down, and what comes to mind first?"],
+["What am I anxious about?","Anxiety",["Philosophical meditation can be compared to cleaning out a large, clogged-up cupboard. You have to take everything out and pile it up on the bed first before starting to sort it out.","*So, to kick off: what am I anxious about?","You might accumulate a list of concerns you haven’t looked at head on, but have glimpsed in the course of the day. It’ll be nonsense to anyone else, and perhaps almost to yourself too, but keep going."],"List every concern"],
+["What is this anxiety really about?","Anxiety",["With all the thoughts taken out, pass them through the sieve of a set of questions.","*Ask: what is this anxiety really about?","Tell the story of the coming anxious period or challenge in great, almost tedious detail."],"Tell the story in detail"],
+["Face the worst case","Anxiety",["*Confront head on everything that could go wrong with the worrying situation or idea.","*Now tease out how you might still be OK, even if the worst happened.","Don’t cheer yourself up with false optimism. Make yourself at home with the darkest possibilities. Realise that almost everything is ultimately rather survivable."],"What could go wrong, and how you might still be OK"],
+["Who am I upset with, and why?","Upset",["The theory here is that we often don’t allow ourselves to analyse the hurts that we receive from other people, because we’re humiliatingly vulnerable and pretend we’re not.","Yet we pay for this false stoicism dearly. Undigested hurts generate bitterness, confusion and misdirected aggression. We might go cold on our partners, with whom we’re unknowingly furious.","*So, empty the cupboard of the mind of all its multiple hurts."],"List every hurt"],
+["Retell the upsetting incidents","Upset",["Take all you’ve written, and pass it through the following set of questions.","*Retell yourself all of the upsetting incidents you’ve faced, in great detail, as if you were telling them to an extremely kind, interested and patient friend."],"Tell your patient friend what happened"],
+["See it another way","Upset",["*How might a nice person have ended up doing what this person did to you?","*If they weren’t actively mean, what other explanations could there be for the hurt they have caused?","*Lastly, if this happened to a friend, how would you advise them?"],"Answer each question"],
+["What has excited you?","Ambition and excitement",["Next, it’s time to take out of the cupboard of the mind all the thoughts that relate to ambition and excitement.","This needs a range of positive emotions, tremors of interest, tentative enthusiasm and so on, that are hovering on the edges of consciousness.","*Ask: what recently made you feel excited, envious or desiring?"],"List what sparked something"],
+["Describe your excitement","Ambition and excitement",["There’s then another set of questions to sieve these feelings through.","*Describe your excitements as if to a sympathetic, interested friend.","*You need to change your life in certain ways. So, what would it be to change your life in the light of this?"],"Tell your friend, then name the change"],
+["Decode what it’s telling you","Ambition and excitement",["*This exciting thing holds a clue to what’s missing in your life. What might be missing?","*If this thing could talk, what might it tell you?","*If this thing could try to change your life, what changes might it advise?","*If other parts of your life were more like this, what might they be like?"],"Answer each question"]
+];
+const Q=[
+["What comes to mind first?"],
+["What am I currently anxious about?"],
+["What is this anxiety really about?"],
+["What could go wrong with this situation?","How might you still be OK, even if the worst happened?"],
+["Who am I upset with, and why?"],
+["What upsetting incidents have you faced?"],
+["How might a nice person have ended up doing what this person did to you?","If they weren’t actively mean, what other explanations could there be for the hurt they have caused?","If this happened to a friend, how would you advise them?"],
+["What recently made you feel excited, envious or desiring?"],
+["How would you describe your excitements to a sympathetic, interested friend?","What would it be to change your life in the light of this?"],
+["This exciting thing holds a clue to what’s missing in your life. What might be missing?","If this thing could talk, what might it tell you?","If this thing could try to change your life, what changes might it advise?","If other parts of your life were more like this, what might they be like?"]];
+const ART=[["clock"],["bed"],["sieve","press"],["cloud"],["arms"],["argue"],["advice"],["reading"],["friends"],["talk","gift"]];
+const art=i=>i<0?["philosophers"]:i<S.length?ART[i]:["calm"];
+const N=S.length,KEY="pm-journal-2",blank=()=>Q.map(q=>q.map(()=>""));
+let st={i:-1,a:blank()};
+try{const s=JSON.parse(localStorage.getItem(KEY));
+ if(s&&s.a.length===N)st=s;
+ else{const o=JSON.parse(localStorage.getItem("pm-journal"));if(o)o.a.forEach((v,n)=>st.a[n][0]=v)}}catch(e){}
+const has=n=>!!st.a[n]?.some(v=>v.trim());
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+let dl=null,armed=false;
+function el(t,p,txt,c){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;p.append(e);return e}
+function btn(p,label,fn,c="b"){const b=el("button",p,label,c);b.type="button";b.onclick=fn;return b}
+let timer;
+const root=document.documentElement;
+function shrink(){clearTimeout(timer);timer=setTimeout(()=>{
+ if($("dock").matches(":hover")||$("dock").querySelector(":focus-visible"))return shrink();
+ root.classList.add("full")},4000)}
+function expand(){root.classList.remove("full");centre();shrink()}
+function centre(){const c=$("strip").querySelector("[aria-current]");if(c)$("strip").scrollLeft=c.offsetLeft-$("strip").offsetLeft-($("strip").clientWidth-c.offsetWidth)/2}
+function mark(){[...$("strip").children].forEach((b,n)=>b.classList.toggle("done",has(n)));[...$("dots").children].forEach((d,n)=>d.classList.toggle("done",has(n)))}
+function nav(){
+ const i=st.i,strip=$("strip"),dots=$("dots");strip.textContent="";dots.textContent="";
+ $("dock").hidden=dots.hidden=i<0;
+ if(i<0){clearTimeout(timer);root.classList.remove("full");return}
+ for(let n=0;n<=N;n++){
+  const b=btn(strip,"",()=>go(n),"thumb");const m=el("img",b);m.src=`art/${art(n)[0]}.webp`;m.alt="";el("span",b,n<N?n+1:"End");
+  b.setAttribute("aria-label",n<N?`Step ${n+1}: ${S[n][0]}`:"Review and save");
+  const d=el("i",dots);if(n===i){b.setAttribute("aria-current","page");d.className="cur"}
+ }
+ $("prev").disabled=i===0;$("next").disabled=i===N;mark();centre();shrink();
+}
+$("prev").onclick=()=>go(st.i-1);$("next").onclick=()=>go(st.i+1);$("dots").onclick=expand;
+["pointerdown","pointerup","keydown","wheel"].forEach(t=>$("dock").addEventListener(t,()=>shrink()));
+$("strip").addEventListener("scroll",()=>shrink());
+function go(i){st.i=i;armed=false;keep();root.classList.remove("full");draw();$("sheet").scrollTop=$("page").scrollTop=0;$("sheet").querySelector("h1").focus({preventScroll:true})}
+const grow=a=>{a.style.height="auto";a.style.height=Math.ceil(a.scrollHeight/32)*32+"px"};
+function draw(){
+ const s=$("sheet"),i=st.i;s.textContent="";
+ const pics=$("art");pics.textContent="";pics.className=art(i).length>1?"two":"";
+ art(i).forEach(n=>{const m=el("img",pics);m.src=`art/${n}.webp`;m.alt=""});
+ nav();
+ const head=(m,t)=>{el("p",s,m,"head");el("h1",s,t).tabIndex=-1};
+ if(i<0){
+  head("A journal","Philosophical meditation");
+  const f=el("div",s,null,"text");
+  el("p",f,"A lot of the trouble in our minds comes from thoughts that haven’t been untangled, examined and properly confronted. This is a tool for systematically clearing up our minds, and making sense of our disavowed feelings and ideas.");
+  const r=el("div",s,null,"row");btn(r,st.a.flat().some(v=>v)?"Continue your entry →":"Begin →",()=>go(0),"b end");
+  el("p",s,"Based on “philosophical meditation” by The School of Life. Drafts are kept only in this browser.","note");
+ }else if(i<N){
+  const [t,g,paras]=S[i];head(g,t);
+  const f=el("div",s,null,"text");
+  paras.filter(p=>i===0||p[0]!=="*").forEach(p=>el("p",f,p.replace(/^\*/,"")));
+  Q[i].forEach((q,k)=>{
+   el("h2",s,q).id=`q${i}-${k}`;
+   const a=el("textarea",s);a.id=`entry${i}-${k}`;a.rows=3;a.value=st.a[i][k];a.placeholder="Type your description here..";a.setAttribute("aria-labelledby",`q${i}-${k}`);
+   a.oninput=()=>{st.a[i][k]=a.value;keep();mark();grow(a)};grow(a);
+  });
+  const r=el("div",s,null,"row");
+  btn(r,"← Back",()=>go(i-1),"b alt");btn(r,"Done →",()=>go(i+1),"b end");
+  el("p",s,i+1,"folio");
+ }else{
+  head(new Date().toLocaleDateString("en-SG",{day:"numeric",month:"long",year:"numeric"}),"Your entry is ready");
+  const f=el("div",s,null,"text");
+  el("p",f,"Philosophical meditation doesn’t magically solve problems, but it helps us identify our thoughts and get them in some kind of order. We grow calmer, less bitter and clearer about our direction in life.");
+  const u=el("ul",s,null,"review");
+  S.forEach((x,n)=>{const l=el("li",u);btn(l,`${n+1}. ${x[0]}`,()=>go(n));Q[n].forEach((q,k)=>{const p=el("p",l);el("em",p,q);p.append(st.a[n][k].trim()||"Left blank")})});
+  const r=el("div",s,null,"row"),msg=el("p",s,"","note");msg.setAttribute("role","status");
+  if(dl){btn(r,"Save as PDF",()=>save("pdf",msg));btn(r,"Save as text file",()=>save("txt",msg))}
+  btn(r,"Copy all text",()=>{const t=text();navigator.clipboard.writeText(t).then(()=>msg.textContent="Copied",()=>{const a=el("textarea",s);a.value=t;grow(a);a.select();msg.textContent="Copying was blocked. Copy the selected text below."})});
+  const nw=btn(r,"Start new entry",()=>{if(!armed){armed=true;nw.textContent="Erase these answers?";return}st.a=blank();go(-1)},"b alt end");
+ }
+}
+addEventListener("resize",()=>document.querySelectorAll("textarea").forEach(grow));
+document.fonts?.ready.then(()=>document.querySelectorAll("textarea").forEach(grow));
+const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const pairs=n=>Q[n].map((q,k)=>[q,st.a[n][k].trim()||"(left blank)"]);
+function text(){return `Philosophical meditation journal\n${day()}\n\n`+S.map((x,n)=>`${n+1}. ${x[0]}\n\n`+pairs(n).map(p=>p.join("\n")).join("\n\n")+"\n").join("\n")}
+function pdf(){
+ const d=new jspdf.jsPDF({unit:"mm",format:"a4"});let y=24;
+ const add=(t,size,style,gray,gap)=>{d.setFont("times",style);d.setFontSize(size);d.setTextColor(gray);
+  d.splitTextToSize(t.replace(/’/g,"'").replace(/[“”]/g,'"'),160).forEach(line=>{if(y>275){d.addPage();y=24}d.setFont("times",style);d.text(line,25,y);y+=size*0.5});y+=gap};
+ add("Philosophical meditation journal",22,"normal",20,1);add(day(),11,"italic",100,9);
+ S.forEach((x,n)=>{if(y>245){d.addPage();y=24}add(`${n+1}. ${x[0]}`,15,"normal",20,2);pairs(n).forEach(([q,a])=>{add(q,11,"italic",100,1);add(a,12,"normal",20,4)});y+=4});
+ return d.output("blob");
+}
+async function save(kind,msg){
+ try{
+  if(kind==="pdf"&&!window.jspdf){msg.textContent="The PDF tool didn’t load. Save as a text file instead.";return}
+  const odd=kind==="pdf"&&/[^\x00-\xff‘’“”–—…•]/.test(st.a.flat().join(""));
+  await dl.save({filename:`journal-${day()}.${kind}`,data:kind==="pdf"?pdf():text()});
+  msg.textContent=odd?"Saved. Emoji and non-Latin characters may not show in the PDF, so keep a text file too.":"Saved";
+ }catch(e){msg.textContent="The file wasn’t saved. Try again, or use Copy all text."}
+}
+draw();
+window.claude?.use("downloads").then(x=>{dl=x;if(x&&st.i===N)draw()});
+</script>
+
+</body></html>
